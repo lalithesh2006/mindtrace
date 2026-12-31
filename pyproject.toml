@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mindtrace"
+version = "0.1.0"
+description = "MINDTRACE — The LLM X-Ray Experience: inspect tokenization, attention heads, layer entropy, hidden-state drift, PCA token geometry, and Jensen-Shannon prompt sensitivity."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "lalithesh2006" }]
+requires-python = ">=3.10"
+dependencies = [
+    "transformers>=4.52.4",
+    "accelerate>=0.34.0",
+    "torch>=2.2.0",
+    "numpy>=1.26.0",
+    "plotly>=5.20.0",
+    "scikit-learn>=1.4.0",
+    "ipywidgets>=8.1.0",
+]
+
+[project.scripts]
+mindtrace = "mindtrace.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mindtrace*"]
